@@ -178,14 +178,14 @@ export type Activity = {
     route_id?: number;
     analysis_issues?: Array<ActivityAnalysisIssue>;
     submax_fatigue_test?: SubmaxFatigueTest;
+    icu_power_hr?: number;
+    session_rpe?: number;
+    average_stride?: number;
     icu_intensity?: number;
     pace?: number;
     icu_efficiency_factor?: number;
     athlete_max_hr?: number;
     group?: string;
-    icu_power_hr?: number;
-    session_rpe?: number;
-    average_stride?: number;
     icu_average_watts?: number;
     icu_variability_index?: number;
     strain_score?: number;
@@ -944,6 +944,7 @@ export type AthleteUpdateDto = {
     email_notifications?: Array<'NEWSLETTER' | 'ACHIEVEMENTS' | 'FOLLOW_REQUEST' | 'COACH_ME_REQUEST' | 'PRIVATE_CHAT' | 'PRIVATE_MSG' | 'GROUP_CHAT' | 'GROUP_MSG' | 'ACTIVITY_CHAT' | 'ACTIVITY_MSG' | 'COACH_TICK' | 'FOLLOWED_ACTIVITY_CHAT' | 'COACHED_ACTIVITY_CHAT' | 'FOLLOWED_NEW_ACTIVITY' | 'COACHED_NEW_ACTIVITY' | 'GEAR_ALERTS' | 'PLAN_FOR_WEEK' | 'NEW_ACTIVITY'>;
     push_notifications?: Array<'NEWSLETTER' | 'ACHIEVEMENTS' | 'FOLLOW_REQUEST' | 'COACH_ME_REQUEST' | 'PRIVATE_CHAT' | 'PRIVATE_MSG' | 'GROUP_CHAT' | 'GROUP_MSG' | 'ACTIVITY_CHAT' | 'ACTIVITY_MSG' | 'COACH_TICK' | 'FOLLOWED_ACTIVITY_CHAT' | 'COACHED_ACTIVITY_CHAT' | 'FOLLOWED_NEW_ACTIVITY' | 'COACHED_NEW_ACTIVITY' | 'GEAR_ALERTS' | 'PLAN_FOR_WEEK' | 'NEW_ACTIVITY'>;
     notification_athlete_tags_enabled?: Array<string>;
+    follower_api_access?: 'NONE' | 'COACHES' | 'FOLLOWERS';
     has_push_subscriptions?: boolean;
     include_descr_in_plan_for_week?: boolean;
     icu_send_achievements?: boolean;
@@ -1129,6 +1130,7 @@ export type Athlete = {
     email_notifications?: Array<'NEWSLETTER' | 'ACHIEVEMENTS' | 'FOLLOW_REQUEST' | 'COACH_ME_REQUEST' | 'PRIVATE_CHAT' | 'PRIVATE_MSG' | 'GROUP_CHAT' | 'GROUP_MSG' | 'ACTIVITY_CHAT' | 'ACTIVITY_MSG' | 'COACH_TICK' | 'FOLLOWED_ACTIVITY_CHAT' | 'COACHED_ACTIVITY_CHAT' | 'FOLLOWED_NEW_ACTIVITY' | 'COACHED_NEW_ACTIVITY' | 'GEAR_ALERTS' | 'PLAN_FOR_WEEK' | 'NEW_ACTIVITY'>;
     push_notifications?: Array<'NEWSLETTER' | 'ACHIEVEMENTS' | 'FOLLOW_REQUEST' | 'COACH_ME_REQUEST' | 'PRIVATE_CHAT' | 'PRIVATE_MSG' | 'GROUP_CHAT' | 'GROUP_MSG' | 'ACTIVITY_CHAT' | 'ACTIVITY_MSG' | 'COACH_TICK' | 'FOLLOWED_ACTIVITY_CHAT' | 'COACHED_ACTIVITY_CHAT' | 'FOLLOWED_NEW_ACTIVITY' | 'COACHED_NEW_ACTIVITY' | 'GEAR_ALERTS' | 'PLAN_FOR_WEEK' | 'NEW_ACTIVITY'>;
     notification_athlete_tags_enabled?: Array<string>;
+    follower_api_access?: 'NONE' | 'COACHES' | 'FOLLOWERS';
     has_push_subscriptions?: boolean;
     include_descr_in_plan_for_week?: boolean;
     icu_send_achievements?: boolean;
@@ -1276,6 +1278,7 @@ export type SportSettings = {
     sft_target_percent?: number;
     sft_tolerance_percent?: number;
     sft_max_cv_percent?: number;
+    cho_used_calc?: 'NONE' | 'ROTHSCHILD_2024';
     load_order?: 'POWER_HR_PACE' | 'POWER_PACE_HR' | 'HR_POWER_PACE' | 'HR_PACE_POWER' | 'PACE_POWER_HR' | 'PACE_HR_POWER';
     tiz_order?: 'POWER_HR_PACE' | 'POWER_PACE_HR' | 'HR_POWER_PACE' | 'HR_PACE_POWER' | 'PACE_POWER_HR' | 'PACE_HR_POWER';
     workout_order?: 'POWER_HR_PACE' | 'POWER_PACE_HR' | 'HR_POWER_PACE' | 'HR_PACE_POWER' | 'PACE_POWER_HR' | 'PACE_HR_POWER';
@@ -1301,9 +1304,9 @@ export type SportSettings = {
     };
     custom_zones_ids?: Array<number>;
     calendar_tile_activity_panel_id?: number;
+    use_distance_for_intervals?: boolean;
     other?: boolean;
     iseFTPSupported?: boolean;
-    use_distance_for_intervals?: boolean;
 };
 
 export type UpdateStreamsResult = {
@@ -1466,6 +1469,9 @@ export type SubmaxFatigueTest = {
     target?: number;
     max_cv_percent?: number;
     tolerance_percent?: number;
+    hr_rise?: number;
+    hr_response_secs?: number;
+    status?: 'GREEN' | 'WITHIN_NOISE' | 'AMBER' | 'RED' | 'INSUFFICIENT_DATA';
     rpe?: number;
     tte_mins?: number;
     ignore?: boolean;
@@ -1610,6 +1616,10 @@ export type NewActivityMsg = {
 export type NewMsg = {
     id?: number;
     new_chat?: Chat;
+};
+
+export type ReplaceFileResponse = {
+    activity?: Activity;
 };
 
 export type ActivityWeather = {
@@ -1841,6 +1851,7 @@ export type AthleteWithTags = {
     email_notifications?: Array<'NEWSLETTER' | 'ACHIEVEMENTS' | 'FOLLOW_REQUEST' | 'COACH_ME_REQUEST' | 'PRIVATE_CHAT' | 'PRIVATE_MSG' | 'GROUP_CHAT' | 'GROUP_MSG' | 'ACTIVITY_CHAT' | 'ACTIVITY_MSG' | 'COACH_TICK' | 'FOLLOWED_ACTIVITY_CHAT' | 'COACHED_ACTIVITY_CHAT' | 'FOLLOWED_NEW_ACTIVITY' | 'COACHED_NEW_ACTIVITY' | 'GEAR_ALERTS' | 'PLAN_FOR_WEEK' | 'NEW_ACTIVITY'>;
     push_notifications?: Array<'NEWSLETTER' | 'ACHIEVEMENTS' | 'FOLLOW_REQUEST' | 'COACH_ME_REQUEST' | 'PRIVATE_CHAT' | 'PRIVATE_MSG' | 'GROUP_CHAT' | 'GROUP_MSG' | 'ACTIVITY_CHAT' | 'ACTIVITY_MSG' | 'COACH_TICK' | 'FOLLOWED_ACTIVITY_CHAT' | 'COACHED_ACTIVITY_CHAT' | 'FOLLOWED_NEW_ACTIVITY' | 'COACHED_NEW_ACTIVITY' | 'GEAR_ALERTS' | 'PLAN_FOR_WEEK' | 'NEW_ACTIVITY'>;
     notification_athlete_tags_enabled?: Array<string>;
+    follower_api_access?: 'NONE' | 'COACHES' | 'FOLLOWERS';
     has_push_subscriptions?: boolean;
     include_descr_in_plan_for_week?: boolean;
     icu_send_achievements?: boolean;
@@ -2029,6 +2040,9 @@ export type AthleteConnections = {
     mywhoosh_connected?: boolean;
     biketerra_connected?: boolean;
     tymewear_connected?: boolean;
+    igpsport_connected?: boolean;
+    sigma_connected?: boolean;
+    onelapfit_connected?: boolean;
 };
 
 export type CategorySummary = {
@@ -2229,6 +2243,7 @@ export type WithSportSettings = {
     email_notifications?: Array<'NEWSLETTER' | 'ACHIEVEMENTS' | 'FOLLOW_REQUEST' | 'COACH_ME_REQUEST' | 'PRIVATE_CHAT' | 'PRIVATE_MSG' | 'GROUP_CHAT' | 'GROUP_MSG' | 'ACTIVITY_CHAT' | 'ACTIVITY_MSG' | 'COACH_TICK' | 'FOLLOWED_ACTIVITY_CHAT' | 'COACHED_ACTIVITY_CHAT' | 'FOLLOWED_NEW_ACTIVITY' | 'COACHED_NEW_ACTIVITY' | 'GEAR_ALERTS' | 'PLAN_FOR_WEEK' | 'NEW_ACTIVITY'>;
     push_notifications?: Array<'NEWSLETTER' | 'ACHIEVEMENTS' | 'FOLLOW_REQUEST' | 'COACH_ME_REQUEST' | 'PRIVATE_CHAT' | 'PRIVATE_MSG' | 'GROUP_CHAT' | 'GROUP_MSG' | 'ACTIVITY_CHAT' | 'ACTIVITY_MSG' | 'COACH_TICK' | 'FOLLOWED_ACTIVITY_CHAT' | 'COACHED_ACTIVITY_CHAT' | 'FOLLOWED_NEW_ACTIVITY' | 'COACHED_NEW_ACTIVITY' | 'GEAR_ALERTS' | 'PLAN_FOR_WEEK' | 'NEW_ACTIVITY'>;
     notification_athlete_tags_enabled?: Array<string>;
+    follower_api_access?: 'NONE' | 'COACHES' | 'FOLLOWERS';
     has_push_subscriptions?: boolean;
     include_descr_in_plan_for_week?: boolean;
     icu_send_achievements?: boolean;
@@ -2321,6 +2336,108 @@ export type Plot = {
     min_bpm?: number;
     secs?: Array<number>;
     cumulative_secs?: Array<number>;
+};
+
+export type Change = {
+    name?: string;
+    units?: string;
+    today?: number;
+    mean?: number;
+    te?: number;
+    z?: number;
+    tests?: number;
+    clear?: boolean;
+    possible?: boolean;
+};
+
+export type Hrv = {
+    mornings?: Array<Morning>;
+    baselineStart?: string;
+    baselineEnd?: string;
+    baselineMornings?: number;
+    baselineMean?: number;
+    baselineSd?: number;
+    swc?: number;
+    threshold?: number;
+    recentMornings?: number;
+    recentMean?: number;
+    baselineRmssd?: number;
+    recentRmssd?: number;
+    thresholdRmssd?: number;
+    flagged?: boolean;
+};
+
+export type Morning = {
+    date?: string;
+    rmssd?: number;
+    ln?: number;
+    recent?: boolean;
+};
+
+export type Night = {
+    date?: string;
+    hours?: number;
+    recent?: boolean;
+};
+
+export type Reason = {
+    indicator?: 'GOOD' | 'NEUTRAL' | 'BAD';
+    flag?: 'RPE_UP' | 'HR_RESPONSE_SLOW' | 'HRR_CHANGED' | 'WELLNESS_WORSE' | 'RESTING_HR_UP' | 'HRV_LOW';
+    flagged?: boolean;
+    text?: string;
+};
+
+export type RestingHr = {
+    mornings?: Array<Morning>;
+    baselineStart?: string;
+    baselineEnd?: string;
+    baselineMean?: number;
+    baselineSd?: number;
+    baselineMin?: number;
+    baselineMax?: number;
+    threshold?: number;
+    recentMornings?: number;
+    highMornings?: number;
+    flagged?: boolean;
+};
+
+export type SftAnalysis = {
+    status?: 'GREEN' | 'WITHIN_NOISE' | 'AMBER' | 'RED' | 'INSUFFICIENT_DATA';
+    meaning?: string;
+    action?: string;
+    reasons?: Array<Reason>;
+    flags?: Array<'RPE_UP' | 'HR_RESPONSE_SLOW' | 'HRR_CHANGED' | 'WELLNESS_WORSE' | 'RESTING_HR_UP' | 'HRV_LOW'>;
+    baselineTests?: number;
+    tests?: Array<Test>;
+    efficiency?: Change;
+    hrResponse?: Change;
+    hrRise?: Change;
+    hrRecovery?: Change;
+    rpeChange?: number;
+    restingHR?: RestingHr;
+    hrv?: Hrv;
+    sleep?: Sleep;
+};
+
+export type Sleep = {
+    nights?: Array<Night>;
+    usualStart?: string;
+    usualEnd?: string;
+    usualNights?: number;
+    usualMean?: number;
+    usualSd?: number;
+    usualMin?: number;
+    usualMax?: number;
+    recentNights?: number;
+    recentMean?: number;
+    points?: number;
+};
+
+export type Test = {
+    activity_id?: string;
+    start_date_local?: string;
+    test?: SubmaxFatigueTest;
+    current?: boolean;
 };
 
 export type IcuSegment = {
@@ -2665,14 +2782,14 @@ export type ActivityWithIntervals = {
     route_id?: number;
     analysis_issues?: Array<ActivityAnalysisIssue>;
     submax_fatigue_test?: SubmaxFatigueTest;
+    icu_power_hr?: number;
+    session_rpe?: number;
+    average_stride?: number;
     icu_intensity?: number;
     pace?: number;
     icu_efficiency_factor?: number;
     athlete_max_hr?: number;
     group?: string;
-    icu_power_hr?: number;
-    session_rpe?: number;
-    average_stride?: number;
     icu_average_watts?: number;
     icu_variability_index?: number;
     strain_score?: number;
@@ -3158,6 +3275,25 @@ export type UpdateGearResponses = {
 
 export type UpdateGearResponse = UpdateGearResponses[keyof UpdateGearResponses];
 
+export type ListFolderWorkoutsData = {
+    body?: never;
+    path: {
+        id: string;
+        folderId: number;
+    };
+    query?: never;
+    url: '/api/v1/athlete/{id}/folders/{folderId}/workouts';
+};
+
+export type ListFolderWorkoutsResponses = {
+    /**
+     * OK
+     */
+    200: Array<Workout>;
+};
+
+export type ListFolderWorkoutsResponse = ListFolderWorkoutsResponses[keyof ListFolderWorkoutsResponses];
+
 export type UpdatePlanWorkoutsData = {
     body: Workout;
     path: {
@@ -3298,7 +3434,12 @@ export type ShowEventData = {
         id: string;
         eventId: number;
     };
-    query?: never;
+    query?: {
+        /**
+         * Comma separated list of field names to include in the returned object (default is all), also excludes null values. Use dot separated names to select fields from nested objects and the objects in arrays
+         */
+        fields?: Array<string>;
+    };
     url: '/api/v1/athlete/{id}/events/{eventId}';
 };
 
@@ -3428,6 +3569,10 @@ export type ListEventsData = {
          * Resolve power, heart rate and pace targets to watts, bpm and m/s respectively
          */
         resolve?: boolean;
+        /**
+         * Comma separated list of field names to include in the returned objects (default is all), also excludes null values. Use dot separated names to select fields from nested objects and the objects in arrays. Ignored for CSV output
+         */
+        fields?: Array<string>;
     };
     url: '/api/v1/athlete/{id}/events';
 };
@@ -3870,7 +4015,12 @@ export type GetIntervalsData = {
     path: {
         id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Comma separated list of field names to include in the returned object (default is all), also excludes null values. Use dot separated names to select fields from the objects in the arrays e.g. icu_intervals.average_watts
+         */
+        fields?: Array<string>;
+    };
     url: '/api/v1/activity/{id}/intervals';
 };
 
@@ -4142,6 +4292,25 @@ export type CreateGearResponses = {
 };
 
 export type CreateGearResponse = CreateGearResponses[keyof CreateGearResponses];
+
+export type ShareFolderWithMeData = {
+    body?: never;
+    path: {
+        id: string;
+        folderId: number;
+    };
+    query?: never;
+    url: '/api/v1/athlete/{id}/folders/{folderId}/share-with-me';
+};
+
+export type ShareFolderWithMeResponses = {
+    /**
+     * OK
+     */
+    200: Array<Folder>;
+};
+
+export type ShareFolderWithMeResponse = ShareFolderWithMeResponses[keyof ShareFolderWithMeResponses];
 
 export type ImportWorkoutFileData = {
     body?: {
@@ -4471,7 +4640,7 @@ export type ListActivitiesData = {
          */
         limit?: number;
         /**
-         * Comma separated list of field names to include in the returned objects (default is all), also excludes null values
+         * Comma separated list of field names to include in the returned objects (default is all), also excludes null values. Use dot separated names to select fields from nested objects and the objects in arrays
          */
         fields?: Array<string>;
     };
@@ -4570,6 +4739,54 @@ export type SendActivityMessageResponses = {
 
 export type SendActivityMessageResponse = SendActivityMessageResponses[keyof SendActivityMessageResponses];
 
+export type DownloadActivityFileData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/activity/{id}/file';
+};
+
+export type DownloadActivityFileResponses = {
+    /**
+     * OK
+     */
+    200: unknown;
+};
+
+export type ReplaceActivityFileData = {
+    body?: {
+        /**
+         * Activity file
+         */
+        file: Blob | File;
+    };
+    path: {
+        id: string;
+    };
+    query?: {
+        /**
+         * Keep the current intervals
+         */
+        keep_intervals?: boolean;
+        /**
+         * Keep current custom activity field values
+         */
+        keep_custom_fields?: boolean;
+    };
+    url: '/api/v1/activity/{id}/file';
+};
+
+export type ReplaceActivityFileResponses = {
+    /**
+     * OK
+     */
+    200: ReplaceFileResponse;
+};
+
+export type ReplaceActivityFileResponse = ReplaceActivityFileResponses[keyof ReplaceActivityFileResponses];
+
 export type GetSharedEventData = {
     body?: never;
     path: {
@@ -4608,6 +4825,32 @@ export type ListPaceDistancesResponses = {
 };
 
 export type ListPaceDistancesResponse = ListPaceDistancesResponses[keyof ListPaceDistancesResponses];
+
+export type SearchForFoldersData = {
+    body?: never;
+    path?: never;
+    query: {
+        q: string;
+        type?: 'FOLDER' | 'PLAN';
+        activity_types?: Array<'Ride' | 'Run' | 'Swim' | 'WeightTraining' | 'Hike' | 'Walk' | 'AlpineSki' | 'BackcountrySki' | 'Badminton' | 'Canoeing' | 'Crossfit' | 'EBikeRide' | 'EMountainBikeRide' | 'Elliptical' | 'Golf' | 'GravelRide' | 'TrackRide' | 'Handcycle' | 'HighIntensityIntervalTraining' | 'Hockey' | 'IceSkate' | 'InlineSkate' | 'Kayaking' | 'Kitesurf' | 'MountainBikeRide' | 'Cyclocross' | 'NordicSki' | 'OpenWaterSwim' | 'Padel' | 'Pilates' | 'Pickleball' | 'Racquetball' | 'Rugby' | 'RockClimbing' | 'RollerSki' | 'Rowing' | 'Sail' | 'Skateboard' | 'Snowboard' | 'Snowshoe' | 'Soccer' | 'Squash' | 'StairStepper' | 'StandUpPaddling' | 'Surfing' | 'TableTennis' | 'Tennis' | 'TrailRun' | 'Transition' | 'Velomobile' | 'VirtualRide' | 'VirtualRow' | 'VirtualRun' | 'VirtualSki' | 'WaterSport' | 'Wheelchair' | 'Windsurf' | 'Workout' | 'Yoga' | 'Other'>;
+        weeks_min: number;
+        weeks_max: number;
+        hours_per_week_min: number;
+        hours_per_week_max: number;
+        workout_targets?: Array<'AUTO' | 'POWER' | 'HR' | 'PACE'>;
+        limit?: number;
+    };
+    url: '/api/v1/folder-search';
+};
+
+export type SearchForFoldersResponses = {
+    /**
+     * OK
+     */
+    200: Array<Folder>;
+};
+
+export type SearchForFoldersResponse = SearchForFoldersResponses[keyof SearchForFoldersResponses];
 
 export type ListMessagesData = {
     body?: never;
@@ -4659,6 +4902,7 @@ export type ListAthletesData = {
     path?: never;
     query?: {
         ext_id_prefix?: string;
+        preview?: boolean;
     };
     url: '/api/v1/athletes';
 };
@@ -4835,7 +5079,7 @@ export type GetPowerHrCurveData = {
          */
         end: string;
         /**
-         * The sport (Ride, Run etc.). If filters is not provided or is blank or does not contain a type filter then activities for the types of the sport matching this parameter are included
+         * The sport (Ride, Run etc.). If filters is not provided or is blank or does not contain a type filter then activities for the types of the sport matching this parameter are included. If the type is not in any of the athlete's sport settings or is in their Other sport settings then activities with types not in any of the other sport settings are included.
          */
         type?: 'Ride' | 'Run' | 'Swim' | 'WeightTraining' | 'Hike' | 'Walk' | 'AlpineSki' | 'BackcountrySki' | 'Badminton' | 'Canoeing' | 'Crossfit' | 'EBikeRide' | 'EMountainBikeRide' | 'Elliptical' | 'Golf' | 'GravelRide' | 'TrackRide' | 'Handcycle' | 'HighIntensityIntervalTraining' | 'Hockey' | 'IceSkate' | 'InlineSkate' | 'Kayaking' | 'Kitesurf' | 'MountainBikeRide' | 'Cyclocross' | 'NordicSki' | 'OpenWaterSwim' | 'Padel' | 'Pilates' | 'Pickleball' | 'Racquetball' | 'Rugby' | 'RockClimbing' | 'RollerSki' | 'Rowing' | 'Sail' | 'Skateboard' | 'Snowboard' | 'Snowshoe' | 'Soccer' | 'Squash' | 'StairStepper' | 'StandUpPaddling' | 'Surfing' | 'TableTennis' | 'Tennis' | 'TrailRun' | 'Transition' | 'Velomobile' | 'VirtualRide' | 'VirtualRow' | 'VirtualRun' | 'VirtualSki' | 'WaterSport' | 'Wheelchair' | 'Windsurf' | 'Workout' | 'Yoga' | 'Other';
         /**
@@ -4867,7 +5111,7 @@ export type ListAthletePowerCurvesData = {
          */
         curves?: Array<string>;
         /**
-         * The sport (Ride, Run etc.). If filters is not provided or is blank or does not contain a type filter then activities for the types of the sport matching this parameter are included
+         * The sport (Ride, Run etc.). If filters is not provided or is blank or does not contain a type filter then activities for the types of the sport matching this parameter are included. If the type is not in any of the athlete's sport settings or is in their Other sport settings then activities with types not in any of the other sport settings are included.
          */
         type: 'Ride' | 'Run' | 'Swim' | 'WeightTraining' | 'Hike' | 'Walk' | 'AlpineSki' | 'BackcountrySki' | 'Badminton' | 'Canoeing' | 'Crossfit' | 'EBikeRide' | 'EMountainBikeRide' | 'Elliptical' | 'Golf' | 'GravelRide' | 'TrackRide' | 'Handcycle' | 'HighIntensityIntervalTraining' | 'Hockey' | 'IceSkate' | 'InlineSkate' | 'Kayaking' | 'Kitesurf' | 'MountainBikeRide' | 'Cyclocross' | 'NordicSki' | 'OpenWaterSwim' | 'Padel' | 'Pilates' | 'Pickleball' | 'Racquetball' | 'Rugby' | 'RockClimbing' | 'RollerSki' | 'Rowing' | 'Sail' | 'Skateboard' | 'Snowboard' | 'Snowshoe' | 'Soccer' | 'Squash' | 'StairStepper' | 'StandUpPaddling' | 'Surfing' | 'TableTennis' | 'Tennis' | 'TrailRun' | 'Transition' | 'Velomobile' | 'VirtualRide' | 'VirtualRow' | 'VirtualRun' | 'VirtualSki' | 'WaterSport' | 'Wheelchair' | 'Windsurf' | 'Workout' | 'Yoga' | 'Other';
         includeRanks?: boolean;
@@ -4893,6 +5137,10 @@ export type ListAthletePowerCurvesData = {
          * If set each curve is returned with these filters applied to compare curves
          */
         f3: Array<ActivityFilter>;
+        /**
+         * Comma separated list of field names to include in the returned object (default is all). Use dot separated names to select fields from nested objects and the objects in arrays e.g. list.secs,list.values. Ignored for CSV output
+         */
+        fields?: Array<string>;
     };
     url: '/api/v1/athlete/{id}/power-curves';
 };
@@ -4918,7 +5166,7 @@ export type ListAthletePaceCurvesData = {
          */
         curves?: Array<string>;
         /**
-         * The sport (Ride, Run etc.). If filters is not provided or is blank or does not contain a type filter then activities for the types of the sport matching this parameter are included
+         * The sport (Ride, Run etc.). If filters is not provided or is blank or does not contain a type filter then activities for the types of the sport matching this parameter are included. If the type is not in any of the athlete's sport settings or is in their Other sport settings then activities with types not in any of the other sport settings are included.
          */
         type?: 'Ride' | 'Run' | 'Swim' | 'WeightTraining' | 'Hike' | 'Walk' | 'AlpineSki' | 'BackcountrySki' | 'Badminton' | 'Canoeing' | 'Crossfit' | 'EBikeRide' | 'EMountainBikeRide' | 'Elliptical' | 'Golf' | 'GravelRide' | 'TrackRide' | 'Handcycle' | 'HighIntensityIntervalTraining' | 'Hockey' | 'IceSkate' | 'InlineSkate' | 'Kayaking' | 'Kitesurf' | 'MountainBikeRide' | 'Cyclocross' | 'NordicSki' | 'OpenWaterSwim' | 'Padel' | 'Pilates' | 'Pickleball' | 'Racquetball' | 'Rugby' | 'RockClimbing' | 'RollerSki' | 'Rowing' | 'Sail' | 'Skateboard' | 'Snowboard' | 'Snowshoe' | 'Soccer' | 'Squash' | 'StairStepper' | 'StandUpPaddling' | 'Surfing' | 'TableTennis' | 'Tennis' | 'TrailRun' | 'Transition' | 'Velomobile' | 'VirtualRide' | 'VirtualRow' | 'VirtualRun' | 'VirtualSki' | 'WaterSport' | 'Wheelchair' | 'Windsurf' | 'Workout' | 'Yoga' | 'Other';
         includeRanks?: boolean;
@@ -4948,6 +5196,10 @@ export type ListAthletePaceCurvesData = {
          * If set each curve is returned with these filters applied to compare curves
          */
         f3: Array<ActivityFilter>;
+        /**
+         * Comma separated list of field names to include in the returned object (default is all). Use dot separated names to select fields from nested objects and the objects in arrays e.g. list.distance,list.values. Ignored for CSV output
+         */
+        fields?: Array<string>;
     };
     url: '/api/v1/athlete/{id}/pace-curves';
 };
@@ -4993,7 +5245,7 @@ export type ListAthleteHrCurvesData = {
          */
         curves?: Array<string>;
         /**
-         * The sport (Ride, Run etc.). If filters is not provided or is blank or does not contain a type filter then activities for the types of the sport matching this parameter are included
+         * The sport (Ride, Run etc.). If filters is not provided or is blank or does not contain a type filter then activities for the types of the sport matching this parameter are included. If the type is not in any of the athlete's sport settings or is in their Other sport settings then activities with types not in any of the other sport settings are included.
          */
         type?: 'Ride' | 'Run' | 'Swim' | 'WeightTraining' | 'Hike' | 'Walk' | 'AlpineSki' | 'BackcountrySki' | 'Badminton' | 'Canoeing' | 'Crossfit' | 'EBikeRide' | 'EMountainBikeRide' | 'Elliptical' | 'Golf' | 'GravelRide' | 'TrackRide' | 'Handcycle' | 'HighIntensityIntervalTraining' | 'Hockey' | 'IceSkate' | 'InlineSkate' | 'Kayaking' | 'Kitesurf' | 'MountainBikeRide' | 'Cyclocross' | 'NordicSki' | 'OpenWaterSwim' | 'Padel' | 'Pilates' | 'Pickleball' | 'Racquetball' | 'Rugby' | 'RockClimbing' | 'RollerSki' | 'Rowing' | 'Sail' | 'Skateboard' | 'Snowboard' | 'Snowshoe' | 'Soccer' | 'Squash' | 'StairStepper' | 'StandUpPaddling' | 'Surfing' | 'TableTennis' | 'Tennis' | 'TrailRun' | 'Transition' | 'Velomobile' | 'VirtualRide' | 'VirtualRow' | 'VirtualRun' | 'VirtualSki' | 'WaterSport' | 'Wheelchair' | 'Windsurf' | 'Workout' | 'Yoga' | 'Other';
         subMaxEfforts?: number;
@@ -5017,6 +5269,10 @@ export type ListAthleteHrCurvesData = {
          * If set each curve is returned with these filters applied to compare curves
          */
         f3: Array<ActivityFilter>;
+        /**
+         * Comma separated list of field names to include in the returned object (default is all). Use dot separated names to select fields from nested objects and the objects in arrays e.g. list.secs,list.values. Ignored for CSV output
+         */
+        fields?: Array<string>;
     };
     url: '/api/v1/athlete/{id}/hr-curves';
 };
@@ -5229,7 +5485,7 @@ export type ListActivityPowerCurvesData = {
          */
         secs?: Array<number>;
         /**
-         * The sport (Ride, Run etc.). If filters is not provided or is blank or does not contain a type filter then activities for the types of the sport matching this parameter are included. Required if fatigue is used
+         * The sport (Ride, Run etc.). If filters is not provided or is blank or does not contain a type filter then activities for the types of the sport matching this parameter are included. If the type is not in any of the athlete's sport settings or is in their Other sport settings then activities with types not in any of the other sport settings are included. Required if fatigue is used.
          */
         type?: 'Ride' | 'Run' | 'Swim' | 'WeightTraining' | 'Hike' | 'Walk' | 'AlpineSki' | 'BackcountrySki' | 'Badminton' | 'Canoeing' | 'Crossfit' | 'EBikeRide' | 'EMountainBikeRide' | 'Elliptical' | 'Golf' | 'GravelRide' | 'TrackRide' | 'Handcycle' | 'HighIntensityIntervalTraining' | 'Hockey' | 'IceSkate' | 'InlineSkate' | 'Kayaking' | 'Kitesurf' | 'MountainBikeRide' | 'Cyclocross' | 'NordicSki' | 'OpenWaterSwim' | 'Padel' | 'Pilates' | 'Pickleball' | 'Racquetball' | 'Rugby' | 'RockClimbing' | 'RollerSki' | 'Rowing' | 'Sail' | 'Skateboard' | 'Snowboard' | 'Snowshoe' | 'Soccer' | 'Squash' | 'StairStepper' | 'StandUpPaddling' | 'Surfing' | 'TableTennis' | 'Tennis' | 'TrailRun' | 'Transition' | 'Velomobile' | 'VirtualRide' | 'VirtualRow' | 'VirtualRun' | 'VirtualSki' | 'WaterSport' | 'Wheelchair' | 'Windsurf' | 'Workout' | 'Yoga' | 'Other';
         /**
@@ -5264,7 +5520,7 @@ export type ListActivityPaceCurvesData = {
          */
         newest: string;
         /**
-         * The sport (Ride, Run etc.). If filters is not provided or is blank or does not contain a type filter then activities for the types of the sport matching this parameter are included
+         * The sport (Ride, Run etc.). If filters is not provided or is blank or does not contain a type filter then activities for the types of the sport matching this parameter are included. If the type is not in any of the athlete's sport settings or is in their Other sport settings then activities with types not in any of the other sport settings are included.
          */
         type?: 'Ride' | 'Run' | 'Swim' | 'WeightTraining' | 'Hike' | 'Walk' | 'AlpineSki' | 'BackcountrySki' | 'Badminton' | 'Canoeing' | 'Crossfit' | 'EBikeRide' | 'EMountainBikeRide' | 'Elliptical' | 'Golf' | 'GravelRide' | 'TrackRide' | 'Handcycle' | 'HighIntensityIntervalTraining' | 'Hockey' | 'IceSkate' | 'InlineSkate' | 'Kayaking' | 'Kitesurf' | 'MountainBikeRide' | 'Cyclocross' | 'NordicSki' | 'OpenWaterSwim' | 'Padel' | 'Pilates' | 'Pickleball' | 'Racquetball' | 'Rugby' | 'RockClimbing' | 'RollerSki' | 'Rowing' | 'Sail' | 'Skateboard' | 'Snowboard' | 'Snowshoe' | 'Soccer' | 'Squash' | 'StairStepper' | 'StandUpPaddling' | 'Surfing' | 'TableTennis' | 'Tennis' | 'TrailRun' | 'Transition' | 'Velomobile' | 'VirtualRide' | 'VirtualRow' | 'VirtualRun' | 'VirtualSki' | 'WaterSport' | 'Wheelchair' | 'Windsurf' | 'Workout' | 'Yoga' | 'Other';
         /**
@@ -5313,7 +5569,7 @@ export type ListActivityHrCurvesData = {
          */
         secs?: Array<number>;
         /**
-         * The sport (Ride, Run etc.). If filters is not provided or is blank or does not contain a type filter then activities for the types of the sport matching this parameter are included
+         * The sport (Ride, Run etc.). If filters is not provided or is blank or does not contain a type filter then activities for the types of the sport matching this parameter are included. If the type is not in any of the athlete's sport settings or is in their Other sport settings then activities with types not in any of the other sport settings are included.
          */
         type?: 'Ride' | 'Run' | 'Swim' | 'WeightTraining' | 'Hike' | 'Walk' | 'AlpineSki' | 'BackcountrySki' | 'Badminton' | 'Canoeing' | 'Crossfit' | 'EBikeRide' | 'EMountainBikeRide' | 'Elliptical' | 'Golf' | 'GravelRide' | 'TrackRide' | 'Handcycle' | 'HighIntensityIntervalTraining' | 'Hockey' | 'IceSkate' | 'InlineSkate' | 'Kayaking' | 'Kitesurf' | 'MountainBikeRide' | 'Cyclocross' | 'NordicSki' | 'OpenWaterSwim' | 'Padel' | 'Pilates' | 'Pickleball' | 'Racquetball' | 'Rugby' | 'RockClimbing' | 'RollerSki' | 'Rowing' | 'Sail' | 'Skateboard' | 'Snowboard' | 'Snowshoe' | 'Soccer' | 'Squash' | 'StairStepper' | 'StandUpPaddling' | 'Surfing' | 'TableTennis' | 'Tennis' | 'TrailRun' | 'Transition' | 'Velomobile' | 'VirtualRide' | 'VirtualRow' | 'VirtualRun' | 'VirtualSki' | 'WaterSport' | 'Wheelchair' | 'Windsurf' | 'Workout' | 'Yoga' | 'Other';
     };
@@ -5433,7 +5689,16 @@ export type DownloadActivitiesAsCsvData = {
     path: {
         id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Local ISO-8601 date or date and time e.g. 2019-07-22T16:18:49 or 2019-07-22, defaults to 3 months before newest
+         */
+        oldest?: string;
+        /**
+         * Local ISO-8601 date or date and time, defaults to now
+         */
+        newest?: string;
+    };
     url: '/api/v1/athlete/{id}/activities.csv';
 };
 
@@ -5595,6 +5860,24 @@ export type GetTimeAtHrResponses = {
 
 export type GetTimeAtHrResponse = GetTimeAtHrResponses[keyof GetTimeAtHrResponses];
 
+export type GetSftAnalysisData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/activity/{id}/sft-analysis';
+};
+
+export type GetSftAnalysisResponses = {
+    /**
+     * OK
+     */
+    200: SftAnalysis;
+};
+
+export type GetSftAnalysisResponse = GetSftAnalysisResponses[keyof GetSftAnalysisResponses];
+
 export type GetActivitySegmentsData = {
     body?: never;
     path: {
@@ -5682,6 +5965,10 @@ export type GetActivityPowerCurveData = {
          * Use kj0 or kj1 to get one of the athlete's predefined fatigued power curves
          */
         fatigue?: string;
+        /**
+         * Comma separated list of field names to include in the returned object (default is all), also excludes null values e.g. secs,watts. Ignored for CSV output
+         */
+        fields?: Array<string>;
     };
     url: '/api/v1/activity/{id}/power-curve';
 };
@@ -5747,6 +6034,10 @@ export type GetActivityPaceCurveData = {
     };
     query?: {
         gap?: boolean;
+        /**
+         * Comma separated list of field names to include in the returned object (default is all), also excludes null values e.g. distance,values. Ignored for CSV output
+         */
+        fields?: Array<string>;
     };
     url: '/api/v1/activity/{id}/pace-curve';
 };
@@ -5858,7 +6149,12 @@ export type GetActivityHrCurveData = {
     path: {
         id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Comma separated list of field names to include in the returned object (default is all), also excludes null values e.g. secs,values. Ignored for CSV output
+         */
+        fields?: Array<string>;
+    };
     url: '/api/v1/activity/{id}/hr-curve';
 };
 
@@ -5933,22 +6229,6 @@ export type DownloadActivityFitFileData = {
 };
 
 export type DownloadActivityFitFileResponses = {
-    /**
-     * OK
-     */
-    200: unknown;
-};
-
-export type DownloadActivityFileData = {
-    body?: never;
-    path: {
-        id: string;
-    };
-    query?: never;
-    url: '/api/v1/activity/{id}/file';
-};
-
-export type DownloadActivityFileResponses = {
     /**
      * OK
      */
