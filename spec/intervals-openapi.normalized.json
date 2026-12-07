@@ -4844,15 +4844,6 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "name": "preview",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "boolean",
-              "default": false
-            }
           }
         ],
         "responses": {
@@ -9078,18 +9069,6 @@
           "submax_fatigue_test": {
             "$ref": "#/components/schemas/SubmaxFatigueTest"
           },
-          "icu_power_hr": {
-            "type": "number",
-            "format": "float"
-          },
-          "session_rpe": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "average_stride": {
-            "type": "number",
-            "format": "float"
-          },
           "icu_intensity": {
             "type": "number",
             "format": "float"
@@ -9108,6 +9087,18 @@
           },
           "group": {
             "type": "string"
+          },
+          "icu_power_hr": {
+            "type": "number",
+            "format": "float"
+          },
+          "session_rpe": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "average_stride": {
+            "type": "number",
+            "format": "float"
           },
           "icu_average_watts": {
             "type": "integer",
@@ -14424,13 +14415,13 @@
             "type": "integer",
             "format": "int32"
           },
-          "use_distance_for_intervals": {
-            "type": "boolean"
-          },
           "other": {
             "type": "boolean"
           },
           "iseFTPSupported": {
+            "type": "boolean"
+          },
+          "use_distance_for_intervals": {
             "type": "boolean"
           }
         }
@@ -19034,10 +19025,10 @@
             "type": "integer",
             "format": "int32"
           },
-          "clear": {
+          "possible": {
             "type": "boolean"
           },
-          "possible": {
+          "clear": {
             "type": "boolean"
           }
         }
@@ -20779,18 +20770,6 @@
           "submax_fatigue_test": {
             "$ref": "#/components/schemas/SubmaxFatigueTest"
           },
-          "icu_power_hr": {
-            "type": "number",
-            "format": "float"
-          },
-          "session_rpe": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "average_stride": {
-            "type": "number",
-            "format": "float"
-          },
           "icu_intensity": {
             "type": "number",
             "format": "float"
@@ -20809,6 +20788,18 @@
           },
           "group": {
             "type": "string"
+          },
+          "icu_power_hr": {
+            "type": "number",
+            "format": "float"
+          },
+          "session_rpe": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "average_stride": {
+            "type": "number",
+            "format": "float"
           },
           "icu_average_watts": {
             "type": "integer",

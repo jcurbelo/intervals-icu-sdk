@@ -178,14 +178,14 @@ export type Activity = {
     route_id?: number;
     analysis_issues?: Array<ActivityAnalysisIssue>;
     submax_fatigue_test?: SubmaxFatigueTest;
-    icu_power_hr?: number;
-    session_rpe?: number;
-    average_stride?: number;
     icu_intensity?: number;
     pace?: number;
     icu_efficiency_factor?: number;
     athlete_max_hr?: number;
     group?: string;
+    icu_power_hr?: number;
+    session_rpe?: number;
+    average_stride?: number;
     icu_average_watts?: number;
     icu_variability_index?: number;
     strain_score?: number;
@@ -1304,9 +1304,9 @@ export type SportSettings = {
     };
     custom_zones_ids?: Array<number>;
     calendar_tile_activity_panel_id?: number;
-    use_distance_for_intervals?: boolean;
     other?: boolean;
     iseFTPSupported?: boolean;
+    use_distance_for_intervals?: boolean;
 };
 
 export type UpdateStreamsResult = {
@@ -2346,8 +2346,8 @@ export type Change = {
     te?: number;
     z?: number;
     tests?: number;
-    clear?: boolean;
     possible?: boolean;
+    clear?: boolean;
 };
 
 export type Hrv = {
@@ -2782,14 +2782,14 @@ export type ActivityWithIntervals = {
     route_id?: number;
     analysis_issues?: Array<ActivityAnalysisIssue>;
     submax_fatigue_test?: SubmaxFatigueTest;
-    icu_power_hr?: number;
-    session_rpe?: number;
-    average_stride?: number;
     icu_intensity?: number;
     pace?: number;
     icu_efficiency_factor?: number;
     athlete_max_hr?: number;
     group?: string;
+    icu_power_hr?: number;
+    session_rpe?: number;
+    average_stride?: number;
     icu_average_watts?: number;
     icu_variability_index?: number;
     strain_score?: number;
@@ -4902,7 +4902,6 @@ export type ListAthletesData = {
     path?: never;
     query?: {
         ext_id_prefix?: string;
-        preview?: boolean;
     };
     url: '/api/v1/athletes';
 };
