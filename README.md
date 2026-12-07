@@ -10,7 +10,7 @@ Unofficial TypeScript SDK for the [Intervals.icu](https://intervals.icu) API. Fu
 
 ## Features
 
-- **Complete coverage**: all 148 operations of the Intervals.icu API v1 (activities, wellness, calendar events, workout library, sport settings, gear, power/pace/HR curves, and more).
+- **Complete coverage**: all 153 operations of the Intervals.icu API v1 (activities, wellness, calendar events, workout library, sport settings, gear, power/pace/HR curves, and more).
 - **Fully typed**: request paths, query params, bodies, and responses, straight from the spec.
 - **Zero runtime dependencies**: the fetch-based client is bundled into the package.
 - **Runs anywhere fetch does**: Node.js >= 18, Bun, Deno, edge runtimes. (Browsers work too, but never ship your API key to a browser.)
@@ -134,8 +134,8 @@ Function names mirror the API's operation ids, so the [official API docs](https:
 
 | Area | Ops | Example functions |
 |---|---|---|
-| Activities | 52 | `listActivities`, `getActivity`, `getActivityStreams`, `getIntervals`, `uploadActivity`, `findBestEfforts` |
-| Workout library | 19 | `listWorkouts`, `createWorkout`, `listFolders`, `applyPlan` |
+| Activities | 54 | `listActivities`, `getActivity`, `getActivityStreams`, `getIntervals`, `uploadActivity`, `findBestEfforts` |
+| Workout library | 22 | `listWorkouts`, `createWorkout`, `listFolders`, `applyPlan` |
 | Calendar events | 16 | `listEvents`, `createEvent`, `createMultipleEvents`, `markEventAsDone`, `downloadEventWorkout` |
 | Athletes | 10 | `getAthlete`, `updateAthlete`, `getAthleteSummary`, `getAthleteTrainingPlan` |
 | Sport settings | 9 | `listSportSettings`, `getSportSettings`, `updateSportSettings` |

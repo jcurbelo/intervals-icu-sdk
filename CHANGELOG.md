@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-06
+
+### Added
+
+- Five API operations: `listFolderWorkouts`, `shareFolderWithMe`, `searchForFolders`, `replaceActivityFile`, and `getSftAnalysis`, bringing coverage to 153 operations.
+- Submax fatigue-test analysis types and `SubmaxFatigueTest.hr_rise`, `hr_response_secs`, and `status` fields.
+- Follower API access settings, carbohydrate-use calculation settings, and iGPSPORT, SIGMA, and OnelapFit connection fields.
+- Optional field selection for events, intervals, and athlete/activity curves; date filters for activity CSV downloads; and `listAthletes.preview`.
+
+### Changed
+
+- Refresh generated SDK documentation for follower access with bearer tokens, nested field selection, and sport filtering.
+
 ## [0.3.0] - 2026-10-12
 
 ### Removed
@@ -59,7 +72,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Dual ESM/CJS build with bundled type declarations, zero runtime dependencies.
 - Unit tests (stubbed fetch), opt-in live smoke test, runnable examples.
 
-[Unreleased]: https://github.com/jcurbelo/intervals-icu-sdk/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/jcurbelo/intervals-icu-sdk/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/jcurbelo/intervals-icu-sdk/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/jcurbelo/intervals-icu-sdk/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/jcurbelo/intervals-icu-sdk/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/jcurbelo/intervals-icu-sdk/compare/v0.1.1...v0.1.2
