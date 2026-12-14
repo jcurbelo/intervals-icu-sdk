@@ -4844,15 +4844,6 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "name": "preview",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "boolean",
-              "default": false
-            }
           }
         ],
         "responses": {
@@ -5016,6 +5007,180 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/WeatherDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/athlete/{id}/totals": {
+      "get": {
+        "tags": [
+          "Athletes"
+        ],
+        "summary": "Totals, averages and standard deviations for activity and wellness fields over a date range",
+        "description": "Returns one row per group (day, week starting Monday, month, year or all) with the count, total, avg and stddev of the values of each field in the group, and the same over the whole range. Rows run from the first to the last group with data, including empty groups in between. Only numeric values are included. Custom fields are referenced by code. The stddev is the population standard deviation (divides by n, not n - 1). The avg and stddev of activity fields that are averages (e.g. average_heartrate, icu_average_watts and custom fields with aggregate AVERAGE) are weighted by moving time. Only fields where a sum is meaningful have a total (e.g. distance, moving_time, icu_training_load, steps, custom activity fields with aggregate SUM and custom wellness fields that are not gauges). Activities with icu_ignore_time are counted but their values are not used, and the icu_ignore_hr, icu_ignore_power, ignore_velocity and ignore_pace flags exclude the values of the fields they affect. icu_training_load is the raw load, for load with the Activity Types Fitness % and Fatigue % applied use the ctlLoad and atlLoad wellness fields (all activities for each day, type and filters do not apply).",
+        "operationId": "getAthleteTotals",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "oldest",
+            "in": "query",
+            "description": "Local date (ISO-8601) of the oldest data to include",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "newest",
+            "in": "query",
+            "description": "Local date (ISO-8601) of the newest data to include, inclusive, default is today",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "activityFields",
+            "in": "query",
+            "description": "Comma separated list of activity fields e.g. distance,moving_time,icu_training_load",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "wellnessFields",
+            "in": "query",
+            "description": "Comma separated list of wellness fields e.g. weight,restingHR,sleepSecs,ctlLoad,atlLoad",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "groupBy",
+            "in": "query",
+            "description": "How to group the rows",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "week",
+              "enum": [
+                "day",
+                "week",
+                "month",
+                "year",
+                "all"
+              ]
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "description": "The sport (Ride, Run etc.). If filters is not provided or is blank or does not contain a type filter then activities for the types of the sport matching this parameter are included. If the type is not in any of the athlete's sport settings or is in their Other sport settings then activities with types not in any of the other sport settings are included.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Ride",
+                "Run",
+                "Swim",
+                "WeightTraining",
+                "Hike",
+                "Walk",
+                "AlpineSki",
+                "BackcountrySki",
+                "Badminton",
+                "Canoeing",
+                "Crossfit",
+                "EBikeRide",
+                "EMountainBikeRide",
+                "Elliptical",
+                "Golf",
+                "GravelRide",
+                "TrackRide",
+                "Handcycle",
+                "HighIntensityIntervalTraining",
+                "Hockey",
+                "IceSkate",
+                "InlineSkate",
+                "Kayaking",
+                "Kitesurf",
+                "MountainBikeRide",
+                "Cyclocross",
+                "NordicSki",
+                "OpenWaterSwim",
+                "Padel",
+                "Pilates",
+                "Pickleball",
+                "Racquetball",
+                "Rugby",
+                "RockClimbing",
+                "RollerSki",
+                "Rowing",
+                "Sail",
+                "Skateboard",
+                "Snowboard",
+                "Snowshoe",
+                "Soccer",
+                "Squash",
+                "StairStepper",
+                "StandUpPaddling",
+                "Surfing",
+                "TableTennis",
+                "Tennis",
+                "TrailRun",
+                "Transition",
+                "Velomobile",
+                "VirtualRide",
+                "VirtualRow",
+                "VirtualRun",
+                "VirtualSki",
+                "WaterSport",
+                "Wheelchair",
+                "Windsurf",
+                "Workout",
+                "Yoga",
+                "Other"
+              ]
+            }
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "description": "Only consider activities matching all the filters in this list",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ActivityFilter"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Totals"
                 }
               }
             }
@@ -8814,6 +8979,9 @@
               "$ref": "#/components/schemas/ZoneSet"
             }
           },
+          "strength": {
+            "$ref": "#/components/schemas/Strength"
+          },
           "tiz_order": {
             "type": "string",
             "enum": [
@@ -8937,7 +9105,8 @@
               "ZWIFT",
               "ZEPP",
               "CONCEPT2",
-              "HUAWEI"
+              "HUAWEI",
+              "HEVY"
             ]
           },
           "oauth_client_id": {
@@ -9078,18 +9247,6 @@
           "submax_fatigue_test": {
             "$ref": "#/components/schemas/SubmaxFatigueTest"
           },
-          "icu_power_hr": {
-            "type": "number",
-            "format": "float"
-          },
-          "session_rpe": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "average_stride": {
-            "type": "number",
-            "format": "float"
-          },
           "icu_intensity": {
             "type": "number",
             "format": "float"
@@ -9108,6 +9265,18 @@
           },
           "group": {
             "type": "string"
+          },
+          "icu_power_hr": {
+            "type": "number",
+            "format": "float"
+          },
+          "session_rpe": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "average_stride": {
+            "type": "number",
+            "format": "float"
           },
           "icu_average_watts": {
             "type": "integer",
@@ -12418,6 +12587,9 @@
           "concept2_sync_activities": {
             "type": "boolean"
           },
+          "hevy_user_id": {
+            "type": "string"
+          },
           "zepp_user_id": {
             "type": "string"
           },
@@ -13472,6 +13644,9 @@
           "concept2_sync_activities": {
             "type": "boolean"
           },
+          "hevy_user_id": {
+            "type": "string"
+          },
           "zepp_user_id": {
             "type": "string"
           },
@@ -14303,6 +14478,9 @@
             "type": "integer",
             "format": "int32"
           },
+          "sft_prompt_tte": {
+            "type": "boolean"
+          },
           "cho_used_calc": {
             "type": "string",
             "enum": [
@@ -14424,13 +14602,13 @@
             "type": "integer",
             "format": "int32"
           },
-          "use_distance_for_intervals": {
-            "type": "boolean"
-          },
           "other": {
             "type": "boolean"
           },
           "iseFTPSupported": {
+            "type": "boolean"
+          },
+          "use_distance_for_intervals": {
             "type": "boolean"
           }
         }
@@ -14892,6 +15070,131 @@
           }
         }
       },
+      "Exercise": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "external_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "measure": {
+            "type": "string",
+            "enum": [
+              "weight_reps",
+              "assisted_reps",
+              "weighted_reps",
+              "reps",
+              "time",
+              "weight_time",
+              "distance_time",
+              "weight_distance"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "abs",
+              "arms",
+              "back",
+              "calves",
+              "cardio",
+              "chest",
+              "endurance",
+              "full-body",
+              "legs",
+              "shoulders"
+            ]
+          },
+          "muscles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "abductors",
+                "abs",
+                "adductors",
+                "biceps",
+                "brachialis",
+                "calves",
+                "chest",
+                "forearms",
+                "glutes",
+                "hamstrings",
+                "hip-flexors",
+                "lats",
+                "lower-back",
+                "neck",
+                "obliques",
+                "quads",
+                "serratus",
+                "shoulders",
+                "soleus",
+                "tibialis",
+                "traps",
+                "triceps"
+              ]
+            }
+          },
+          "secondary": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "abductors",
+                "abs",
+                "adductors",
+                "biceps",
+                "brachialis",
+                "calves",
+                "chest",
+                "forearms",
+                "glutes",
+                "hamstrings",
+                "hip-flexors",
+                "lats",
+                "lower-back",
+                "neck",
+                "obliques",
+                "quads",
+                "serratus",
+                "shoulders",
+                "soleus",
+                "tibialis",
+                "traps",
+                "triceps"
+              ]
+            }
+          },
+          "per_side": {
+            "type": "boolean"
+          },
+          "superset": {
+            "type": "string"
+          },
+          "rest": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "note": {
+            "type": "string"
+          },
+          "sets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Set"
+            }
+          },
+          "implements": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "HRRecovery": {
         "type": "object",
         "properties": {
@@ -14948,6 +15251,94 @@
           },
           "hr": {
             "type": "boolean"
+          }
+        }
+      },
+      "Set": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "warmup",
+              "drop",
+              "failure"
+            ]
+          },
+          "reps": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "reps_max": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "seconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "meters": {
+            "type": "number",
+            "format": "double"
+          },
+          "kg": {
+            "type": "number",
+            "format": "double"
+          },
+          "rpe": {
+            "type": "number",
+            "format": "double"
+          },
+          "start_at": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "done_at": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rest_end_at": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Strength": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "STRAVA",
+              "UPLOAD",
+              "MANUAL",
+              "GARMIN_CONNECT",
+              "OAUTH_CLIENT",
+              "DROPBOX",
+              "POLAR",
+              "SUUNTO",
+              "COROS",
+              "WAHOO",
+              "ZWIFT",
+              "ZEPP",
+              "CONCEPT2",
+              "HUAWEI",
+              "HEVY"
+            ]
+          },
+          "external_id": {
+            "type": "string"
+          },
+          "oauth_client_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "exercises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Exercise"
+            }
           }
         }
       },
@@ -16682,6 +17073,9 @@
           "concept2_sync_activities": {
             "type": "boolean"
           },
+          "hevy_user_id": {
+            "type": "string"
+          },
           "zepp_user_id": {
             "type": "string"
           },
@@ -17052,6 +17446,93 @@
             "items": {
               "$ref": "#/components/schemas/Forecast"
             }
+          }
+        }
+      },
+      "Row": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "activities": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "activity": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Stats"
+            }
+          },
+          "wellness": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Stats"
+            }
+          }
+        }
+      },
+      "Stats": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "avg": {
+            "type": "number",
+            "format": "double"
+          },
+          "stddev": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "Totals": {
+        "type": "object",
+        "properties": {
+          "unknownActivityFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "unknownWellnessFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "oldest": {
+            "type": "string"
+          },
+          "newest": {
+            "type": "string"
+          },
+          "groupBy": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year",
+              "all"
+            ]
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Row"
+            }
+          },
+          "totals": {
+            "$ref": "#/components/schemas/Row"
           }
         }
       },
@@ -18459,6 +18940,9 @@
           "concept2_sync_activities": {
             "type": "boolean"
           },
+          "hevy_user_id": {
+            "type": "string"
+          },
           "zepp_user_id": {
             "type": "string"
           },
@@ -19034,10 +19518,10 @@
             "type": "integer",
             "format": "int32"
           },
-          "clear": {
+          "possible": {
             "type": "boolean"
           },
-          "possible": {
+          "clear": {
             "type": "boolean"
           }
         }
@@ -20515,6 +20999,9 @@
               "$ref": "#/components/schemas/ZoneSet"
             }
           },
+          "strength": {
+            "$ref": "#/components/schemas/Strength"
+          },
           "tiz_order": {
             "type": "string",
             "enum": [
@@ -20638,7 +21125,8 @@
               "ZWIFT",
               "ZEPP",
               "CONCEPT2",
-              "HUAWEI"
+              "HUAWEI",
+              "HEVY"
             ]
           },
           "oauth_client_id": {
@@ -20779,18 +21267,6 @@
           "submax_fatigue_test": {
             "$ref": "#/components/schemas/SubmaxFatigueTest"
           },
-          "icu_power_hr": {
-            "type": "number",
-            "format": "float"
-          },
-          "session_rpe": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "average_stride": {
-            "type": "number",
-            "format": "float"
-          },
           "icu_intensity": {
             "type": "number",
             "format": "float"
@@ -20809,6 +21285,18 @@
           },
           "group": {
             "type": "string"
+          },
+          "icu_power_hr": {
+            "type": "number",
+            "format": "float"
+          },
+          "session_rpe": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "average_stride": {
+            "type": "number",
+            "format": "float"
           },
           "icu_average_watts": {
             "type": "integer",
@@ -20864,7 +21352,8 @@
               "ZWIFT",
               "ZEPP",
               "CONCEPT2",
-              "HUAWEI"
+              "HUAWEI",
+              "HEVY"
             ]
           },
           "_note": {

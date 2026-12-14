@@ -120,6 +120,7 @@ export type Activity = {
     gap_zone_times?: Array<number>;
     use_gap_zone_times?: boolean;
     custom_zones?: Array<ZoneSet>;
+    strength?: Strength;
     tiz_order?: 'POWER_HR_PACE' | 'POWER_PACE_HR' | 'HR_POWER_PACE' | 'HR_PACE_POWER' | 'PACE_POWER_HR' | 'PACE_HR_POWER';
     polarization_index?: number;
     icu_achievements?: Array<IcuAchievement>;
@@ -146,7 +147,7 @@ export type Activity = {
     pool_length?: number;
     compliance?: number;
     coach_tick?: number;
-    source?: 'STRAVA' | 'UPLOAD' | 'MANUAL' | 'GARMIN_CONNECT' | 'OAUTH_CLIENT' | 'DROPBOX' | 'POLAR' | 'SUUNTO' | 'COROS' | 'WAHOO' | 'ZWIFT' | 'ZEPP' | 'CONCEPT2' | 'HUAWEI';
+    source?: 'STRAVA' | 'UPLOAD' | 'MANUAL' | 'GARMIN_CONNECT' | 'OAUTH_CLIENT' | 'DROPBOX' | 'POLAR' | 'SUUNTO' | 'COROS' | 'WAHOO' | 'ZWIFT' | 'ZEPP' | 'CONCEPT2' | 'HUAWEI' | 'HEVY';
     oauth_client_id?: number;
     oauth_client_name?: string;
     average_altitude?: number;
@@ -178,14 +179,14 @@ export type Activity = {
     route_id?: number;
     analysis_issues?: Array<ActivityAnalysisIssue>;
     submax_fatigue_test?: SubmaxFatigueTest;
-    icu_power_hr?: number;
-    session_rpe?: number;
-    average_stride?: number;
     icu_intensity?: number;
     pace?: number;
     icu_efficiency_factor?: number;
     athlete_max_hr?: number;
     group?: string;
+    icu_power_hr?: number;
+    session_rpe?: number;
+    average_stride?: number;
     icu_average_watts?: number;
     icu_variability_index?: number;
     strain_score?: number;
@@ -918,6 +919,7 @@ export type AthleteUpdateDto = {
     coros_last_upload?: string;
     concept2_user_id?: string;
     concept2_sync_activities?: boolean;
+    hevy_user_id?: string;
     zepp_user_id?: string;
     zepp_sync_activities?: boolean;
     zepp_upload_workouts?: boolean;
@@ -1104,6 +1106,7 @@ export type Athlete = {
     coros_last_upload?: string;
     concept2_user_id?: string;
     concept2_sync_activities?: boolean;
+    hevy_user_id?: string;
     zepp_user_id?: string;
     zepp_sync_activities?: boolean;
     zepp_upload_workouts?: boolean;
@@ -1278,6 +1281,7 @@ export type SportSettings = {
     sft_target_percent?: number;
     sft_tolerance_percent?: number;
     sft_max_cv_percent?: number;
+    sft_prompt_tte?: boolean;
     cho_used_calc?: 'NONE' | 'ROTHSCHILD_2024';
     load_order?: 'POWER_HR_PACE' | 'POWER_PACE_HR' | 'HR_POWER_PACE' | 'HR_PACE_POWER' | 'PACE_POWER_HR' | 'PACE_HR_POWER';
     tiz_order?: 'POWER_HR_PACE' | 'POWER_PACE_HR' | 'HR_POWER_PACE' | 'HR_PACE_POWER' | 'PACE_POWER_HR' | 'PACE_HR_POWER';
@@ -1304,9 +1308,9 @@ export type SportSettings = {
     };
     custom_zones_ids?: Array<number>;
     calendar_tile_activity_panel_id?: number;
-    use_distance_for_intervals?: boolean;
     other?: boolean;
     iseFTPSupported?: boolean;
+    use_distance_for_intervals?: boolean;
 };
 
 export type UpdateStreamsResult = {
@@ -1436,6 +1440,22 @@ export type ActivityAnalysisIssue = {
     custom_item_id?: number;
 };
 
+export type Exercise = {
+    id?: string;
+    external_id?: string;
+    name?: string;
+    measure?: 'weight_reps' | 'assisted_reps' | 'weighted_reps' | 'reps' | 'time' | 'weight_time' | 'distance_time' | 'weight_distance';
+    category?: 'abs' | 'arms' | 'back' | 'calves' | 'cardio' | 'chest' | 'endurance' | 'full-body' | 'legs' | 'shoulders';
+    muscles?: Array<'abductors' | 'abs' | 'adductors' | 'biceps' | 'brachialis' | 'calves' | 'chest' | 'forearms' | 'glutes' | 'hamstrings' | 'hip-flexors' | 'lats' | 'lower-back' | 'neck' | 'obliques' | 'quads' | 'serratus' | 'shoulders' | 'soleus' | 'tibialis' | 'traps' | 'triceps'>;
+    secondary?: Array<'abductors' | 'abs' | 'adductors' | 'biceps' | 'brachialis' | 'calves' | 'chest' | 'forearms' | 'glutes' | 'hamstrings' | 'hip-flexors' | 'lats' | 'lower-back' | 'neck' | 'obliques' | 'quads' | 'serratus' | 'shoulders' | 'soleus' | 'tibialis' | 'traps' | 'triceps'>;
+    per_side?: boolean;
+    superset?: string;
+    rest?: number;
+    note?: string;
+    sets?: Array<Set>;
+    implements?: number;
+};
+
 export type HrRecovery = {
     start_index?: number;
     end_index?: number;
@@ -1453,6 +1473,26 @@ export type Ignore = {
     power?: boolean;
     pace?: boolean;
     hr?: boolean;
+};
+
+export type Set = {
+    type?: 'normal' | 'warmup' | 'drop' | 'failure';
+    reps?: number;
+    reps_max?: number;
+    seconds?: number;
+    meters?: number;
+    kg?: number;
+    rpe?: number;
+    start_at?: number;
+    done_at?: number;
+    rest_end_at?: number;
+};
+
+export type Strength = {
+    source?: 'STRAVA' | 'UPLOAD' | 'MANUAL' | 'GARMIN_CONNECT' | 'OAUTH_CLIENT' | 'DROPBOX' | 'POLAR' | 'SUUNTO' | 'COROS' | 'WAHOO' | 'ZWIFT' | 'ZEPP' | 'CONCEPT2' | 'HUAWEI' | 'HEVY';
+    external_id?: string;
+    oauth_client_id?: number;
+    exercises?: Array<Exercise>;
 };
 
 export type SubmaxFatigueTest = {
@@ -1825,6 +1865,7 @@ export type AthleteWithTags = {
     coros_last_upload?: string;
     concept2_user_id?: string;
     concept2_sync_activities?: boolean;
+    hevy_user_id?: string;
     zepp_user_id?: string;
     zepp_sync_activities?: boolean;
     zepp_upload_workouts?: boolean;
@@ -1899,6 +1940,34 @@ export type AthleteWithTags = {
 
 export type WeatherDto = {
     forecasts?: Array<Forecast>;
+};
+
+export type Row = {
+    date?: string;
+    activities?: number;
+    activity?: {
+        [key: string]: Stats;
+    };
+    wellness?: {
+        [key: string]: Stats;
+    };
+};
+
+export type Stats = {
+    count?: number;
+    total?: number;
+    avg?: number;
+    stddev?: number;
+};
+
+export type Totals = {
+    unknownActivityFields?: Array<string>;
+    unknownWellnessFields?: Array<string>;
+    oldest?: string;
+    newest?: string;
+    groupBy?: 'day' | 'week' | 'month' | 'year' | 'all';
+    rows?: Array<Row>;
+    totals?: Row;
 };
 
 export type RouteSimilarity = {
@@ -2217,6 +2286,7 @@ export type WithSportSettings = {
     coros_last_upload?: string;
     concept2_user_id?: string;
     concept2_sync_activities?: boolean;
+    hevy_user_id?: string;
     zepp_user_id?: string;
     zepp_sync_activities?: boolean;
     zepp_upload_workouts?: boolean;
@@ -2346,8 +2416,8 @@ export type Change = {
     te?: number;
     z?: number;
     tests?: number;
-    clear?: boolean;
     possible?: boolean;
+    clear?: boolean;
 };
 
 export type Hrv = {
@@ -2724,6 +2794,7 @@ export type ActivityWithIntervals = {
     gap_zone_times?: Array<number>;
     use_gap_zone_times?: boolean;
     custom_zones?: Array<ZoneSet>;
+    strength?: Strength;
     tiz_order?: 'POWER_HR_PACE' | 'POWER_PACE_HR' | 'HR_POWER_PACE' | 'HR_PACE_POWER' | 'PACE_POWER_HR' | 'PACE_HR_POWER';
     polarization_index?: number;
     icu_achievements?: Array<IcuAchievement>;
@@ -2750,7 +2821,7 @@ export type ActivityWithIntervals = {
     pool_length?: number;
     compliance?: number;
     coach_tick?: number;
-    source?: 'STRAVA' | 'UPLOAD' | 'MANUAL' | 'GARMIN_CONNECT' | 'OAUTH_CLIENT' | 'DROPBOX' | 'POLAR' | 'SUUNTO' | 'COROS' | 'WAHOO' | 'ZWIFT' | 'ZEPP' | 'CONCEPT2' | 'HUAWEI';
+    source?: 'STRAVA' | 'UPLOAD' | 'MANUAL' | 'GARMIN_CONNECT' | 'OAUTH_CLIENT' | 'DROPBOX' | 'POLAR' | 'SUUNTO' | 'COROS' | 'WAHOO' | 'ZWIFT' | 'ZEPP' | 'CONCEPT2' | 'HUAWEI' | 'HEVY';
     oauth_client_id?: number;
     oauth_client_name?: string;
     average_altitude?: number;
@@ -2782,14 +2853,14 @@ export type ActivityWithIntervals = {
     route_id?: number;
     analysis_issues?: Array<ActivityAnalysisIssue>;
     submax_fatigue_test?: SubmaxFatigueTest;
-    icu_power_hr?: number;
-    session_rpe?: number;
-    average_stride?: number;
     icu_intensity?: number;
     pace?: number;
     icu_efficiency_factor?: number;
     athlete_max_hr?: number;
     group?: string;
+    icu_power_hr?: number;
+    session_rpe?: number;
+    average_stride?: number;
     icu_average_watts?: number;
     icu_variability_index?: number;
     strain_score?: number;
@@ -2801,7 +2872,7 @@ export type Hidden = {
     id?: string;
     icu_athlete_id?: string;
     start_date_local?: string;
-    source?: 'STRAVA' | 'UPLOAD' | 'MANUAL' | 'GARMIN_CONNECT' | 'OAUTH_CLIENT' | 'DROPBOX' | 'POLAR' | 'SUUNTO' | 'COROS' | 'WAHOO' | 'ZWIFT' | 'ZEPP' | 'CONCEPT2' | 'HUAWEI';
+    source?: 'STRAVA' | 'UPLOAD' | 'MANUAL' | 'GARMIN_CONNECT' | 'OAUTH_CLIENT' | 'DROPBOX' | 'POLAR' | 'SUUNTO' | 'COROS' | 'WAHOO' | 'ZWIFT' | 'ZEPP' | 'CONCEPT2' | 'HUAWEI' | 'HEVY';
     _note?: string;
 };
 
@@ -4902,7 +4973,6 @@ export type ListAthletesData = {
     path?: never;
     query?: {
         ext_id_prefix?: string;
-        preview?: boolean;
     };
     url: '/api/v1/athletes';
 };
@@ -4984,6 +5054,53 @@ export type GetForecastResponses = {
 };
 
 export type GetForecastResponse = GetForecastResponses[keyof GetForecastResponses];
+
+export type GetAthleteTotalsData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query: {
+        /**
+         * Local date (ISO-8601) of the oldest data to include
+         */
+        oldest: string;
+        /**
+         * Local date (ISO-8601) of the newest data to include, inclusive, default is today
+         */
+        newest?: string;
+        /**
+         * Comma separated list of activity fields e.g. distance,moving_time,icu_training_load
+         */
+        activityFields?: Array<string>;
+        /**
+         * Comma separated list of wellness fields e.g. weight,restingHR,sleepSecs,ctlLoad,atlLoad
+         */
+        wellnessFields?: Array<string>;
+        /**
+         * How to group the rows
+         */
+        groupBy?: 'day' | 'week' | 'month' | 'year' | 'all';
+        /**
+         * The sport (Ride, Run etc.). If filters is not provided or is blank or does not contain a type filter then activities for the types of the sport matching this parameter are included. If the type is not in any of the athlete's sport settings or is in their Other sport settings then activities with types not in any of the other sport settings are included.
+         */
+        type?: 'Ride' | 'Run' | 'Swim' | 'WeightTraining' | 'Hike' | 'Walk' | 'AlpineSki' | 'BackcountrySki' | 'Badminton' | 'Canoeing' | 'Crossfit' | 'EBikeRide' | 'EMountainBikeRide' | 'Elliptical' | 'Golf' | 'GravelRide' | 'TrackRide' | 'Handcycle' | 'HighIntensityIntervalTraining' | 'Hockey' | 'IceSkate' | 'InlineSkate' | 'Kayaking' | 'Kitesurf' | 'MountainBikeRide' | 'Cyclocross' | 'NordicSki' | 'OpenWaterSwim' | 'Padel' | 'Pilates' | 'Pickleball' | 'Racquetball' | 'Rugby' | 'RockClimbing' | 'RollerSki' | 'Rowing' | 'Sail' | 'Skateboard' | 'Snowboard' | 'Snowshoe' | 'Soccer' | 'Squash' | 'StairStepper' | 'StandUpPaddling' | 'Surfing' | 'TableTennis' | 'Tennis' | 'TrailRun' | 'Transition' | 'Velomobile' | 'VirtualRide' | 'VirtualRow' | 'VirtualRun' | 'VirtualSki' | 'WaterSport' | 'Wheelchair' | 'Windsurf' | 'Workout' | 'Yoga' | 'Other';
+        /**
+         * Only consider activities matching all the filters in this list
+         */
+        filters?: Array<ActivityFilter>;
+    };
+    url: '/api/v1/athlete/{id}/totals';
+};
+
+export type GetAthleteTotalsResponses = {
+    /**
+     * OK
+     */
+    200: Totals;
+};
+
+export type GetAthleteTotalsResponse = GetAthleteTotalsResponses[keyof GetAthleteTotalsResponses];
 
 export type GetDeviceSettingsData = {
     body?: never;
